@@ -113,6 +113,7 @@ export default function FavoritesPage() {
                 <h2 className="mt-2 line-clamp-2 min-h-12 font-semibold">{product.name}</h2>
                 <p className="mt-3 font-mono-tabular text-lg font-bold">{formatCOP(getDiscountedPrice(product))}</p>
                 <p className={`mt-1 text-xs ${product.availabilityLevel === 'AGOTADO' ? 'text-rose-400' : product.availabilityLevel === 'POCAS_UNIDADES' ? 'text-amber-500' : 'text-emerald-500'}`}>{product.availabilityLevel === 'AGOTADO' ? t('Agotado') : product.availabilityLevel === 'POCAS_UNIDADES' ? t('Pocas unidades') : t('Disponible')}</p>
+                <p className="mt-1 text-xs text-[var(--app-muted)]">{t('Existencia')}: {product.stock} u.</p>
                 <div className="mt-4 flex gap-2">
                   <Link to={`/app/catalogo?producto=${encodeURIComponent(product.id)}`} className="inline-flex flex-1 items-center justify-center rounded-xl border border-[var(--app-border)] px-3 py-2.5 text-xs font-semibold text-[var(--app-text)]">{t('Ver detalles')}</Link>
                   <button type="button" disabled={!product.available || product.availabilityLevel === 'AGOTADO'} onClick={() => addToCart(product)} className="flex-1 rounded-xl bg-[#176BFF] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-50"><ShoppingCart className="mr-1 inline h-4 w-4" />{t('Agregar al carrito')}</button>

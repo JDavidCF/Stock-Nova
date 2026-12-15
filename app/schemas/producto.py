@@ -67,6 +67,7 @@ class ProductoClienteRespuesta(BaseModel):
     nombre: str
     categoria: str
     precio: float
+    stock: int
     marca: str
     disponible: bool
     destacado: bool

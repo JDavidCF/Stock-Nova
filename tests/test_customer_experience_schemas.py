@@ -25,13 +25,14 @@ def test_staff_can_close_support_request_without_replacing_existing_response():
     assert update.respuesta is None
 
 
-def test_customer_product_response_hides_exact_stock():
+def test_customer_product_response_includes_exact_stock():
     product = SimpleNamespace(
         id=1,
         codigo="SKU-1",
         nombre="Producto",
         categoria="General",
         precio=100,
+        stock=47,
         marca="Marca",
         disponible=True,
         destacado=True,
@@ -48,7 +49,7 @@ def test_customer_product_response_hides_exact_stock():
 
     assert response.nivel_disponibilidad == "DISPONIBLE"
     assert response.destacado is True
-    assert "stock" not in response.model_dump()
+    assert response.stock == 47
 
 
 def test_fastapi_startup_registers_all_sqlalchemy_relationships():
