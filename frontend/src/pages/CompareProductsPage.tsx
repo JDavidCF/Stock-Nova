@@ -70,6 +70,7 @@ export default function CompareProductsPage() {
     [t('Marca'), (product) => product.supplier],
     [t('Categoría'), (product) => product.category],
     [t('Disponibilidad'), (product) => product.availabilityLevel === 'AGOTADO' ? t('Agotado') : product.availabilityLevel === 'POCAS_UNIDADES' ? t('Pocas unidades') : t('Disponible')],
+    [t('Existencia'), (product) => `${product.stock} u.`],
     [t('Presentación'), (product) => product.presentation || t('No especificado')],
     [t('Garantía'), (product) => product.warranty || t('No especificado')],
     [t('Características'), (product) => Object.entries(product.specifications).map(([name, value]) => `${name}: ${value}`).join(' · ') || t('No especificado')],

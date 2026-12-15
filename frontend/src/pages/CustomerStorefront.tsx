@@ -619,6 +619,7 @@ export function CustomerStorefront({ products, loading, error, onRefresh }: Stor
                       {product.availabilityLevel === 'AGOTADO' ? t('Agotado') : product.availabilityLevel === 'POCAS_UNIDADES' ? t('Pocas unidades') : t('Disponible')}
                     </span>
                   </div>
+                  <p className="mt-2 text-xs text-[var(--app-muted)]">{t('Existencia')}: {product.stock} u.</p>
 
                   <div className="mt-4 grid grid-cols-[1fr_auto] gap-2 border-t border-[var(--app-border)] pt-4">
                     <button
@@ -720,6 +721,7 @@ export function CustomerStorefront({ products, loading, error, onRefresh }: Stor
                       <dl className="mt-5 divide-y divide-[var(--app-border)] rounded-xl border border-[var(--app-border)] bg-[var(--app-canvas)] px-4 sm:px-5">
                         {[
                           [t('Código SKU'), detailProduct.sku],
+                          [t('Existencia'), `${detailProduct.stock} u.`],
                           [t('Categoría'), detailProduct.category],
                           [t('Marca'), detailProduct.supplier],
                           ...(detailProduct.presentation ? [[t('Presentación'), detailProduct.presentation]] : []),
@@ -840,6 +842,7 @@ export function CustomerStorefront({ products, loading, error, onRefresh }: Stor
                           <div className="min-w-0 flex-1">
                             <h3 className="line-clamp-2 text-sm font-semibold text-[#F8FAFC]">{line.product.name}</h3>
                             <p className="mt-0.5 text-[11px] text-[#94A3B8]">{line.product.sku}</p>
+                            <p className="mt-0.5 text-[11px] text-[#94A3B8]">{t('Existencia')}: {line.product.stock} u.</p>
                             <ProductPrice product={line.product} />
                           </div>
                           <button
@@ -942,7 +945,8 @@ export function CustomerStorefront({ products, loading, error, onRefresh }: Stor
                           </div>
                           <div className="min-w-0 flex-1">
                             <h4 className="line-clamp-2 text-sm font-semibold text-[#F8FAFC]">{line.product.name}</h4>
-                            <p className="mt-0.5 text-[11px] text-[#94A3B8]">{line.product.sku} · {formatCOP(getDiscountedPrice(line.product))} {t('cada uno')}</p>
+                            <p className="mt-0.5 text-[11px] text-[#94A3B8]">{line.product.sku} · {t('Existencia')}: {line.product.stock} u.</p>
+                            <p className="mt-0.5 text-[11px] text-[#94A3B8]">{formatCOP(getDiscountedPrice(line.product))} {t('cada uno')}</p>
                             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                               <QuantityStepper
                                 value={line.quantity}
